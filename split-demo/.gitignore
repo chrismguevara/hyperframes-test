@@ -1,0 +1,9 @@
+# Render output (the final combined video)
+/output.mp4
+/renders/
+
+# Note: assets/*.mp4 are the two SOURCE clips that index.html embeds —
+# they are project inputs and are intentionally committed.
+
+node_modules/
+.hyperframes/

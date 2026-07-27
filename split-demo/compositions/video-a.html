@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 960px; height: 1080px; overflow: hidden; }
+      #root {
+        position: relative;
+        width: 960px;
+        height: 1080px;
+        background: radial-gradient(120% 120% at 30% 20%, #1e3a8a 0%, #0b1220 70%);
+        font-family: "Inter", system-ui, sans-serif;
+        color: #e6edf7;
+      }
+      .wrap {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 28px;
+      }
+      .kicker { font-size: 34px; letter-spacing: 8px; color: #38bdf8; text-transform: uppercase; }
+      .count { font-size: 220px; font-weight: 800; line-height: 1; color: #ffffff; }
+      .label { font-size: 40px; color: #9fb4d4; }
+      .bars { display: flex; align-items: flex-end; gap: 22px; height: 220px; margin-top: 20px; }
+      .bar { width: 70px; background: linear-gradient(#38bdf8, #6366f1); border-radius: 10px 10px 0 0; height: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="video-a" data-start="0" data-duration="5"
+         data-width="960" data-height="1080">
+      <div class="wrap clip" data-start="0" data-duration="5" data-track-index="0">
+        <div class="kicker" id="a-kicker">Clip A</div>
+        <div class="count" id="a-count">0</div>
+        <div class="label">Downloads this week</div>
+        <div class="bars">
+          <div class="bar" data-h="120"></div>
+          <div class="bar" data-h="190"></div>
+          <div class="bar" data-h="150"></div>
+          <div class="bar" data-h="220"></div>
+        </div>
+      </div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const c = { v: 0 };
+        const countEl = document.getElementById("a-count");
+        tl.from("#a-kicker", { opacity: 0, y: -30, duration: 0.6 }, 0);
+        tl.to(c, {
+          v: 12480, duration: 3.2, ease: "power2.out",
+          onUpdate: () => { countEl.textContent = Math.round(c.v).toLocaleString(); },
+        }, 0.2);
+        document.querySelectorAll(".bar").forEach((bar, i) => {
+          tl.to(bar, { height: bar.dataset.h + "px", duration: 1.1, ease: "back.out(1.6)" }, 0.4 + i * 0.18);
+        });
+        window.__timelines["video-a"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

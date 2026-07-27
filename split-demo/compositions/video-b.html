@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 960px; height: 1080px; overflow: hidden; }
+      #root {
+        position: relative;
+        width: 960px;
+        height: 1080px;
+        background: radial-gradient(120% 120% at 70% 20%, #f97316 0%, #7c1d0b 72%);
+        font-family: "Inter", system-ui, sans-serif;
+        color: #fff5ec;
+      }
+      .wrap {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 28px;
+      }
+      .kicker { font-size: 34px; letter-spacing: 8px; color: #fde68a; text-transform: uppercase; }
+      .ringwrap { position: relative; width: 340px; height: 340px; display: grid; place-items: center; }
+      .ring {
+        position: absolute; inset: 0;
+        border-radius: 50%;
+        border: 22px solid rgba(255,255,255,0.18);
+        border-top-color: #fde68a;
+      }
+      .count { font-size: 130px; font-weight: 800; line-height: 1; position: relative; z-index: 1; }
+      .label { font-size: 40px; color: #ffd7b0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="video-b" data-start="0" data-duration="5"
+         data-width="960" data-height="1080">
+      <div class="wrap clip" data-start="0" data-duration="5" data-track-index="0">
+        <div class="kicker" id="b-kicker">Clip B</div>
+        <div class="ringwrap">
+          <div class="ring" id="b-ring"></div>
+          <div class="count" id="b-count">$0</div>
+        </div>
+        <div class="label">Revenue today</div>
+      </div>
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const c = { v: 0 };
+        const countEl = document.getElementById("b-count");
+        tl.from("#b-kicker", { opacity: 0, y: -30, duration: 0.6 }, 0);
+        tl.from("#b-ring", { scale: 0.4, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.1);
+        tl.to("#b-ring", { rotation: 360, duration: 4, ease: "none" }, 0.1);
+        tl.to(c, {
+          v: 48200, duration: 3.4, ease: "power2.out",
+          onUpdate: () => { countEl.textContent = "$" + (c.v / 1000).toFixed(1) + "K"; },
+        }, 0.3);
+        window.__timelines["video-b"] = tl;
+      </script>
+    </div>
+  </body>
+</html>
