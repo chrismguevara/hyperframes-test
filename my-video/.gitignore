@@ -1,0 +1,7 @@
+# Render outputs
+*.mp4
+*.webm
+
+# Hyperframes caches / temp
+.hyperframes/
+node_modules/
