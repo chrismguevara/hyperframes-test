@@ -1,0 +1,6 @@
+# Render output
+/output.mp4
+/renders/
+
+node_modules/
+.hyperframes/
